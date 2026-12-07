@@ -14,6 +14,8 @@ Optional:
 
 - `--before 2023-01-01`: only import inventions made before this date (for older game builds).
 - `--rnsig-key <key>`: the `key` field of the `/connect/token` response, for servers that check `X-RNSIG`. Not needed if the token carries it (`vanadium.key`).
+> [!NOTE]
+> Non AI slop note. the vanadium server i was testing is selfhosted. And I do have source legally
 
 ## What it does per invention
 
@@ -29,5 +31,5 @@ Optional:
 - Running it twice on the same folder creates duplicates.
 - Links to other inventions are not carried over.
 - On HTTP 429 (rate limited) it waits and retries the same request, using the server's `Retry-After` if sent, otherwise 5s doubling up to 5 minutes. After 2 hours of waiting on one request, the run stops.
-- Servers may cap daily image uploads (50 for non-developer accounts on Vanadium). The run stops when the cap is hit.
+- Servers may cap daily image uploads. The run stops when the cap is hit.
 - Logs go next to the script, rewritten `.inv` files go in `edited/`.
